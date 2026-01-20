@@ -1,0 +1,142 @@
+import React, { useState, useMemo } from 'react';
+import { Search } from 'lucide-react';
+
+const GameInfluencerApp = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const influencerData = [
+    { 채널명: '서새봄', 구독자수: 33, 평균조회수: 4, 그레이드: 'S', 주요플랫폼: '종합게임', 국가: '한국' },
+    { 채널명: '풍월량', 구독자수: 51, 평균조회수: 6, 그레이드: 'S+', 주요플랫폼: '종합게임', 국가: '한국' },
+    { 채널명: '다온', 구독자수: 28, 평균조회수: 27, 그레이드: 'S', 주요플랫폼: '종합게임', 국가: '한국' },
+    { 채널명: '댕균', 구독자수: 23, 평균조회수: 4, 그레이드: 'S+', 주요플랫폼: '종합게임', 국가: '한국' },
+    { 채널명: '박나나', 구독자수: 25, 평균조회수: 4, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '빅헤드', 구독자수: 63, 평균조회수: 9, 그레이드: 'B', 주요플랫폼: '종합게임', 국가: '한국' },
+    { 채널명: '미라클 TV', 구독자수: 47, 평균조회수: 9, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '악어', 구독자수: 126, 평균조회수: 2, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '옥냥이', 구독자수: 67, 평균조회수: 15, 그레이드: 'S+', 주요플랫폼: '모바일', 국가: '한국' },
+    { 채널명: '소니쇼', 구독자수: 26, 평균조회수: 2, 그레이드: 'S+', 주요플랫폼: '모바일', 국가: '한국' },
+    { 채널명: '디몽크', 구독자수: 13, 평균조회수: 1, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '게임두', 구독자수: 14, 평균조회수: 2, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '메탈킴', 구독자수: 22, 평균조회수: 6, 그레이드: 'S+', 주요플랫폼: '모바일', 국가: '한국' },
+    { 채널명: '선바', 구독자수: 70, 평균조회수: 6, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '푸린', 구독자수: 69, 평균조회수: 10, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '마나물약', 구독자수: 6, 평균조회수: 2, 그레이드: 'S+', 주요플랫폼: '모바일', 국가: '한국' },
+    { 채널명: '카사노박', 구독자수: 18, 평균조회수: 4, 그레이드: 'S+', 주요플랫폼: '모바일', 국가: '한국' },
+    { 채널명: '없섭', 구독자수: 49, 평균조회수: 22, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '한국' },
+    { 채널명: '녹두로 월드', 구독자수: 27, 평균조회수: 8, 그레이드: 'S+', 주요플랫폼: '종합게임', 국가: '한국' },
+    { 채널명: '베돈', 구독자수: 15, 평균조회수: 3, 그레이드: 'S+', 주요플랫폼: '종합게임', 국가: '한국' },
+    { 채널명: 'Nirami', 구독자수: 235, 평균조회수: 4, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '독일' },
+    { 채널명: 'NoWay4u_Sir', 구독자수: 449, 평균조회수: 4.5, 그레이드: 'S', 주요플랫폼: '콘솔', 국가: '독일' },
+    { 채널명: 'Neuro-sama', 구독자수: 1.2, 평균조회수: 15, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '영국' },
+    { 채널명: 'Ollie Hart', 구독자수: 104, 평균조회수: 10, 그레이드: 'S', 주요플랫폼: '콘솔', 국가: '영국' },
+    { 채널명: 'LimuluTV', 구독자수: 1.8, 평균조회수: 0.3, 그레이드: 'S', 주요플랫폼: '콘솔', 국가: '프랑스' },
+    { 채널명: 'locklear', 구독자수: 171.0, 평균조회수: 10.0, 그레이드: 'S+', 주요플랫폼: '콘솔', 국가: '프랑스' },
+  ];
+
+  const filteredData = useMemo(() => {
+    if (!searchTerm.trim()) return influencerData;
+
+    const term = searchTerm.toLowerCase().trim();
+    return influencerData.filter(influencer => 
+      influencer.채널명.toLowerCase().includes(term) ||
+      influencer.주요플랫폼.toLowerCase().includes(term) ||
+      influencer.국가.toLowerCase().includes(term) ||
+      influencer.그레이드.toLowerCase().includes(term)
+    );
+  }, [searchTerm]);
+
+  const getGradeColor = (grade) => {
+    switch(grade) {
+      case 'S+': return 'bg-gradient-to-r from-purple-500 to-pink-500';
+      case 'S': return 'bg-gradient-to-r from-yellow-400 to-orange-500';
+      case 'B': return 'bg-gradient-to-r from-blue-400 to-blue-600';
+      default: return 'bg-gray-500';
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-2">
+            🎮 글로벌 게임 인플루언서 마스터 앱
+          </h1>
+          <p className="text-gray-300 text-lg">게임 스트리머 & 크리에이터 검색 플랫폼</p>
+        </div>
+
+        {/* Search Bar */}
+        <div className="mb-8">
+          <div className="relative max-w-2xl mx-auto">
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+            <input
+              type="text"
+              placeholder="채널명, 플랫폼, 국가, 그레이드로 검색하세요 (예: 종합게임, 한국, S+)"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-12 pr-4 py-4 bg-gray-800/50 border border-purple-500/30 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
+            />
+          </div>
+        </div>
+
+        {/* Stats */}
+        <div className="mb-6 text-center">
+          <p className="text-gray-300">
+            검색 결과: <span className="text-purple-400 font-bold">{filteredData.length}</span>개 채널
+          </p>
+        </div>
+
+        {/* Results Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredData.map((influencer, index) => (
+            <div
+              key={index}
+              className="bg-gray-800/40 backdrop-blur-sm border border-purple-500/20 rounded-xl p-6 hover:border-purple-500/50 hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 hover:transform hover:scale-105"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <h3 className="text-xl font-bold text-white">{influencer.채널명}</h3>
+                <span className={`${getGradeColor(influencer.그레이드)} text-white text-xs font-bold px-3 py-1 rounded-full`}>
+                  {influencer.그레이드}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-400 text-sm">구독자수</span>
+                  <span className="text-purple-300 font-semibold">{influencer.구독자수.toLocaleString()}만</span>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-400 text-sm">평균 조회수</span>
+                  <span className="text-pink-300 font-semibold">{influencer.평균조회수.toLocaleString()}만</span>
+                </div>
+
+                <div className="pt-3 border-t border-gray-700">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-gray-400 text-sm">플랫폼</span>
+                  </div>
+                  <span className="text-blue-300 text-sm">{influencer.주요플랫폼}</span>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-400 text-sm">국가</span>
+                  <span className="text-green-300 font-semibold">{influencer.국가}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* No Results */}
+        {filteredData.length === 0 && (
+          <div className="text-center py-16">
+            <p className="text-gray-400 text-lg">검색 결과가 없습니다.</p>
+            <p className="text-gray-500 text-sm mt-2">다른 키워드로 검색해보세요.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default GameInfluencerApp;
